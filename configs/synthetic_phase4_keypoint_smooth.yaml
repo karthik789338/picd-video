@@ -1,0 +1,62 @@
+seed: 42
+
+data:
+  out_dir: data/processed/noisy_keypoint_phase4_smooth
+  clean_out_dir: data/processed/synthetic_oracle
+  num_train: 2000
+  num_val: 300
+  num_test: 300
+  sequence_length: 40
+  num_objects: 4
+  dt: 0.05
+  box_size: 1.0
+  min_radius: 0.045
+  max_radius: 0.075
+  min_mass: 0.6
+  max_mass: 2.0
+  max_speed: 0.55
+  contact_margin: 0.005
+  min_initial_distance_factor: 1.35
+
+noisy_keypoints:
+  pos_noise_std: 0.005
+  vel_noise_std: 0.002
+  dropout_prob: 0.01
+  smooth_window: 5
+  velocity_clip: 1.0
+
+training:
+  batch_size: 64
+  epochs: 70
+  lr: 0.001
+  weight_decay: 0.00001
+  edge_loss_weight: 0.75
+  sparse_loss_weight: 0.0005
+  edge_pos_weight: 0.0
+  edge_focal_gamma: 0.0
+  grad_clip: 1.0
+  device: auto
+  num_workers: 0
+  checkpoint_dir: checkpoints_phase4_keypoint_smooth
+
+physics:
+  enabled: true
+  contact_margin: 0.02
+  contact_consistency_weight: 0.05
+  temporal_smoothness_weight: 0.005
+  momentum_weight: 0.03
+  energy_weight: 0.01
+  action_reaction_weight: 0.002
+
+model:
+  state_dim: 6
+  hidden_dim: 128
+  edge_hidden_dim: 128
+  message_dim: 128
+  dropout: 0.0
+  edge_threshold: 0.5
+
+evaluation:
+  output_dir: outputs_phase4_keypoint_smooth
+  rollout_steps: 39
+  edge_threshold: 0.5

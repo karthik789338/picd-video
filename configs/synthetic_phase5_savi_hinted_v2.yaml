@@ -1,0 +1,71 @@
+seed: 42
+
+data:
+  rendered_dir: data/processed/rendered_phase5
+  out_dir: data/processed/savi_hinted_v2_phase5
+  clean_out_dir: data/processed/synthetic_oracle
+  num_train: 2000
+  num_val: 300
+  num_test: 300
+  sequence_length: 40
+  num_objects: 4
+  dt: 0.05
+  box_size: 1.0
+  contact_margin: 0.005
+
+savi:
+  checkpoint_dir: checkpoints_phase5_savi_hinted_v2
+  hidden_dim: 128
+  slot_dim: 128
+  temperature: 0.20
+  batch_size: 32
+  epochs: 50
+  lr: 0.0005
+  weight_decay: 0.00001
+  num_workers: 2
+  grad_clip: 1.0
+  hint_noise_std: 0.005
+  radius_loss_weight: 0.2
+  entropy_loss_weight: 0.001
+  smoothness_weight: 0.02
+  device: auto
+
+rendering:
+  smooth_window: 5
+  velocity_clip: 1.0
+
+training:
+  batch_size: 64
+  epochs: 70
+  lr: 0.001
+  weight_decay: 0.00001
+  edge_loss_weight: 0.75
+  sparse_loss_weight: 0.0005
+  edge_pos_weight: 0.0
+  edge_focal_gamma: 0.0
+  grad_clip: 1.0
+  device: auto
+  num_workers: 0
+  checkpoint_dir: checkpoints_phase5_savi_hinted_v2_picd
+
+physics:
+  enabled: true
+  contact_margin: 0.02
+  contact_consistency_weight: 0.05
+  temporal_smoothness_weight: 0.005
+  momentum_weight: 0.03
+  energy_weight: 0.01
+  action_reaction_weight: 0.002
+
+model:
+  state_dim: 6
+  hidden_dim: 128
+  edge_hidden_dim: 128
+  message_dim: 128
+  dropout: 0.0
+  edge_threshold: 0.5
+
+evaluation:
+  output_dir: outputs_phase5_savi_hinted_v2
+  rollout_steps: 39
+  edge_threshold: 0.5
